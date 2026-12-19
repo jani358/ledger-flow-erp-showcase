@@ -25,10 +25,10 @@ const ArchitectureDrawer: React.FC<ArchitectureDrawerProps> = ({
       aria-label="Backend architecture and SQL inspector"
     >
       <div className="absolute inset-0" onClick={onClose} />
-      <div className="relative w-full max-w-2xl h-full bg-[#141311] text-[#F6F5F1] overflow-y-auto border-l border-white/15">
-        <div className="sticky top-0 z-10 bg-[#141311] border-b border-white/10 px-6 py-5 flex items-center justify-between gap-4">
+      <div className="relative w-full max-w-2xl h-full bg-[#0F172A] text-[#F8FAFC] overflow-y-auto border-l border-white/15">
+        <div className="sticky top-0 z-10 bg-[#0F172A] border-b border-white/10 px-6 py-5 flex items-center justify-between gap-4">
           <div>
-            <span className="block text-[10px] font-bold tracking-[0.2em] uppercase text-[#D48C46] mb-1">
+            <span className="block text-[10px] font-bold tracking-[0.2em] uppercase text-[#10B981] mb-1">
               Production Architecture
             </span>
             <h2 className="font-display text-lg font-bold">
@@ -39,7 +39,7 @@ const ArchitectureDrawer: React.FC<ArchitectureDrawerProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close architecture drawer"
-            className="w-9 h-9 rounded-full border border-white/20 flex items-center justify-center hover:bg-white hover:text-[#141311] transition-colors"
+            className="w-9 h-9 rounded-full border border-white/20 flex items-center justify-center hover:bg-white hover:text-[#0F172A] transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
@@ -75,11 +75,11 @@ const ArchitectureDrawer: React.FC<ArchitectureDrawerProps> = ({
                   key={item.title}
                   className="p-4 rounded-lg border border-white/10 bg-white/[0.03]"
                 >
-                  <Icon className="w-4 h-4 text-[#D48C46] mb-2" />
+                  <Icon className="w-4 h-4 text-[#10B981] mb-2" />
                   <h3 className="font-display text-xs font-bold mb-1">
                     {item.title}
                   </h3>
-                  <p className="text-[11px] text-[#F6F5F1]/70 leading-relaxed">
+                  <p className="text-[11px] text-[#F8FAFC]/70 leading-relaxed">
                     {item.body}
                   </p>
                 </div>
@@ -88,7 +88,7 @@ const ArchitectureDrawer: React.FC<ArchitectureDrawerProps> = ({
           </div>
 
           <div>
-            <h3 className="font-display text-xs font-bold uppercase tracking-wider text-[#D48C46] mb-2">
+            <h3 className="font-display text-xs font-bold uppercase tracking-wider text-[#10B981] mb-2">
               1. PostgreSQL Schema &amp; Atomic Posting
             </h3>
             <pre className="p-4 rounded-lg bg-black/50 border border-white/10 text-[11px] font-mono text-emerald-300 overflow-x-auto leading-relaxed">
@@ -97,7 +97,7 @@ const ArchitectureDrawer: React.FC<ArchitectureDrawerProps> = ({
           </div>
 
           <div>
-            <h3 className="font-display text-xs font-bold uppercase tracking-wider text-[#D48C46] mb-2">
+            <h3 className="font-display text-xs font-bold uppercase tracking-wider text-[#10B981] mb-2">
               2. Go Consumer Worker (Kafka + Gemini)
             </h3>
             <pre className="p-4 rounded-lg bg-black/50 border border-white/10 text-[11px] font-mono text-sky-300 overflow-x-auto leading-relaxed">
@@ -106,7 +106,7 @@ const ArchitectureDrawer: React.FC<ArchitectureDrawerProps> = ({
           </div>
 
           <div>
-            <h3 className="font-display text-xs font-bold uppercase tracking-wider text-[#D48C46] mb-2">
+            <h3 className="font-display text-xs font-bold uppercase tracking-wider text-[#10B981] mb-2">
               3. Gemini ResponseSchema (JSON Output)
             </h3>
             <pre className="p-4 rounded-lg bg-black/50 border border-white/10 text-[11px] font-mono text-amber-200 overflow-x-auto leading-relaxed">
@@ -114,11 +114,11 @@ const ArchitectureDrawer: React.FC<ArchitectureDrawerProps> = ({
             </pre>
           </div>
 
-          <div className="p-4 rounded-lg border border-[#D48C46]/40 bg-[#D48C46]/10">
-            <div className="text-[10px] font-bold tracking-[0.18em] uppercase text-[#F1D5B5] mb-1">
+          <div className="p-4 rounded-lg border border-[#10B981]/40 bg-[#10B981]/10">
+            <div className="text-[10px] font-bold tracking-[0.18em] uppercase text-[#A7F3D0] mb-1">
               Interview / Client Pitch Script
             </div>
-            <p className="text-xs text-[#F6F5F1]/90 leading-relaxed">
+            <p className="text-xs text-[#F8FAFC]/90 leading-relaxed">
               "LedgerFlow combines LLM structured extraction with strict
               deterministic accounting controls. Every invoice gets a SHA-256
               idempotency hash to prevent double payments, runs a 3-way match

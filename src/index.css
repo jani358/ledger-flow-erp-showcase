@@ -4,20 +4,26 @@
 
 @layer base {
   body {
-    font-family: "DM Sans", system-ui, sans-serif;
-    background-color: #f6f5f1;
-    color: #141311;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    background-color: #f8fafc;
+    color: #0f172a;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
   h1,
   h2,
   h3,
   h4 {
-    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   }
 }
 
-/* Custom subtle scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -28,10 +34,10 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(20, 19, 17, 0.16);
+  background: #cbd5e1;
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(20, 19, 17, 0.3);
+  background: #94a3b8;
 }

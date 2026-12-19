@@ -79,15 +79,15 @@ const InvoiceQueue: React.FC<InvoiceQueueProps> = ({
     <aside className="bg-white border border-black/10 rounded-xl overflow-hidden flex flex-col">
       <div className="p-4 border-b border-black/10">
         <div className="flex items-center justify-between mb-3">
-          <h2 className="font-display text-sm font-bold text-[#141311]">
+          <h2 className="font-display text-sm font-bold text-[#0F172A]">
             Ingestion Queue
           </h2>
-          <span className="text-[11px] font-mono text-[#78716C]">
+          <span className="text-[11px] font-mono text-[#64748B]">
             {filtered.length} docs
           </span>
         </div>
 
-        <div className="flex items-center gap-1 bg-[#F6F5F1] p-1 rounded-lg">
+        <div className="flex items-center gap-1 bg-[#F8FAFC] p-1 rounded-lg">
           {tabs.map((tab) => (
             <button
               key={tab.key}
@@ -95,8 +95,8 @@ const InvoiceQueue: React.FC<InvoiceQueueProps> = ({
               onClick={() => onFilterChange(tab.key)}
               className={`flex-1 py-1.5 rounded-md text-[11px] font-semibold transition-colors ${
                 filter === tab.key
-                  ? "bg-[#141311] text-[#F6F5F1]"
-                  : "text-[#57534E] hover:text-[#141311]"
+                  ? "bg-[#0F172A] text-[#F8FAFC]"
+                  : "text-[#475569] hover:text-[#0F172A]"
               }`}
             >
               {tab.label}
@@ -107,7 +107,7 @@ const InvoiceQueue: React.FC<InvoiceQueueProps> = ({
 
       <div className="divide-y divide-black/[0.06] max-h-[680px] overflow-y-auto">
         {filtered.length === 0 ? (
-          <div className="p-6 text-center text-xs text-[#78716C]">
+          <div className="p-6 text-center text-xs text-[#64748B]">
             No invoices match this filter.
           </div>
         ) : (
@@ -123,12 +123,12 @@ const InvoiceQueue: React.FC<InvoiceQueueProps> = ({
                 onClick={() => onSelect(inv.id)}
                 className={`w-full text-left p-4 transition-colors ${
                   active
-                    ? "bg-[#FAF6F0] border-l-4 border-l-[#D48C46]"
-                    : "hover:bg-[#F6F5F1]/60 border-l-4 border-l-transparent"
+                    ? "bg-[#F1F5F9] border-l-4 border-l-[#10B981]"
+                    : "hover:bg-[#F8FAFC]/60 border-l-4 border-l-transparent"
                 }`}
               >
                 <div className="flex items-start justify-between gap-2 mb-1.5">
-                  <span className="font-mono text-xs font-semibold text-[#141311]">
+                  <span className="font-mono text-xs font-semibold text-[#0F172A]">
                     {inv.invoiceNumber}
                   </span>
                   <span
@@ -139,11 +139,11 @@ const InvoiceQueue: React.FC<InvoiceQueueProps> = ({
                   </span>
                 </div>
 
-                <div className="text-xs font-semibold text-[#292524] truncate">
+                <div className="text-xs font-semibold text-[#1E293B] truncate">
                   {inv.vendorName}
                 </div>
 
-                <div className="mt-2 flex items-center justify-between text-[11px] text-[#78716C]">
+                <div className="mt-2 flex items-center justify-between text-[11px] text-[#64748B]">
                   <span>
                     {inv.sourceChannel} | OCR{" "}
                     <strong
@@ -156,7 +156,7 @@ const InvoiceQueue: React.FC<InvoiceQueueProps> = ({
                       {Math.round(inv.ocrConfidence * 100)}%
                     </strong>
                   </span>
-                  <span className="font-mono font-semibold text-[#141311]">
+                  <span className="font-mono font-semibold text-[#0F172A]">
                     {formatMoney(ev.totalAmount, inv.currency)}
                   </span>
                 </div>

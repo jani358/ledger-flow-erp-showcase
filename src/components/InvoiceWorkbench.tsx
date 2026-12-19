@@ -52,24 +52,24 @@ const InvoiceWorkbench: React.FC<InvoiceWorkbenchProps> = ({
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <div className="flex flex-wrap items-center gap-2 mb-1">
-              <span className="font-mono text-sm font-bold text-[#141311]">
+              <span className="font-mono text-sm font-bold text-[#0F172A]">
                 {invoice.invoiceNumber}
               </span>
-              <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#F6F5F1] text-[#57534E]">
+              <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#F8FAFC] text-[#475569]">
                 {invoice.poNumber}
               </span>
-              <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#F6F5F1] text-[#57534E]">
+              <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#F8FAFC] text-[#475569]">
                 {invoice.grnNumber}
               </span>
             </div>
-            <h1 className="font-display text-xl font-bold text-[#141311]">
+            <h1 className="font-display text-xl font-bold text-[#0F172A]">
               {invoice.vendorName}
             </h1>
-            <div className="mt-1 flex flex-wrap items-center gap-3 text-xs text-[#78716C]">
+            <div className="mt-1 flex flex-wrap items-center gap-3 text-xs text-[#64748B]">
               <span>Issued: {invoice.issueDate}</span>
               <span>Due: {invoice.dueDate}</span>
               <span className="inline-flex items-center gap-1 font-mono text-[11px]">
-                <Fingerprint className="w-3.5 h-3.5 text-[#8A5A2B]" />
+                <Fingerprint className="w-3.5 h-3.5 text-[#059669]" />
                 {invoice.idempotencyHash}
               </span>
             </div>
@@ -81,7 +81,7 @@ const InvoiceWorkbench: React.FC<InvoiceWorkbenchProps> = ({
               <button
                 type="button"
                 onClick={() => onDecision(invoice.id, null)}
-                className="px-4 py-2 rounded-lg border border-black/15 text-xs font-semibold text-[#141311] hover:bg-[#F6F5F1] transition-colors"
+                className="px-4 py-2 rounded-lg border border-black/15 text-xs font-semibold text-[#0F172A] hover:bg-[#F8FAFC] transition-colors"
               >
                 Re-open Review
               </button>
@@ -102,10 +102,10 @@ const InvoiceWorkbench: React.FC<InvoiceWorkbenchProps> = ({
                   className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold transition-colors ${
                     evaluation.isDuplicate
                       ? "bg-stone-200 text-stone-500 cursor-not-allowed"
-                      : "bg-[#141311] text-[#F6F5F1] hover:bg-[#292524]"
+                      : "bg-[#0F172A] text-[#F8FAFC] hover:bg-[#1E293B]"
                   }`}
                 >
-                  <ShieldCheck className="w-4 h-4 text-[#D48C46]" />
+                  <ShieldCheck className="w-4 h-4 text-[#10B981]" />
                   {canAutoPost ? "Approve & Post to ERP" : "Override & Post"}
                 </button>
               </>
@@ -115,9 +115,9 @@ const InvoiceWorkbench: React.FC<InvoiceWorkbenchProps> = ({
 
         {/* Editable Extraction Fields (Live QA Demo) */}
         <div className="mt-5 pt-4 border-t border-black/[0.08] grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div className="p-3 rounded-lg bg-[#F6F5F1]/70 border border-black/[0.06]">
+          <div className="p-3 rounded-lg bg-[#F8FAFC]/70 border border-black/[0.06]">
             <div className="flex items-center justify-between text-[11px] mb-1">
-              <span className="font-semibold text-[#57534E]">
+              <span className="font-semibold text-[#475569]">
                 Vendor Tax / VAT ID
               </span>
               <span
@@ -135,12 +135,12 @@ const InvoiceWorkbench: React.FC<InvoiceWorkbenchProps> = ({
               value={invoice.vendorTaxId}
               placeholder="Enter Tax ID to clear gate..."
               onChange={(e) => onUpdateTaxId(invoice.id, e.target.value)}
-              className="w-full px-2.5 py-1.5 text-xs font-mono bg-white border border-black/15 rounded-md focus:outline-none focus:border-[#D48C46]"
+              className="w-full px-2.5 py-1.5 text-xs font-mono bg-white border border-black/15 rounded-md focus:outline-none focus:border-[#10B981]"
             />
           </div>
 
-          <div className="p-3 rounded-lg bg-[#F6F5F1]/70 border border-black/[0.06]">
-            <div className="text-[11px] font-semibold text-[#57534E] mb-1">
+          <div className="p-3 rounded-lg bg-[#F8FAFC]/70 border border-black/[0.06]">
+            <div className="text-[11px] font-semibold text-[#475569] mb-1">
               Overall OCR Confidence
             </div>
             <div className="flex items-baseline justify-between">
@@ -153,18 +153,18 @@ const InvoiceWorkbench: React.FC<InvoiceWorkbenchProps> = ({
               >
                 {Math.round(invoice.ocrConfidence * 100)}%
               </span>
-              <span className="text-[10px] text-[#78716C]">
+              <span className="text-[10px] text-[#64748B]">
                 Gate threshold: 85%
               </span>
             </div>
           </div>
 
-          <div className="p-3 rounded-lg bg-[#F6F5F1]/70 border border-black/[0.06]">
-            <div className="text-[11px] font-semibold text-[#57534E] mb-1">
+          <div className="p-3 rounded-lg bg-[#F8FAFC]/70 border border-black/[0.06]">
+            <div className="text-[11px] font-semibold text-[#475569] mb-1">
               Invoice Total ({invoice.currency})
             </div>
             <div className="flex items-baseline justify-between">
-              <span className="font-mono text-lg font-bold text-[#141311]">
+              <span className="font-mono text-lg font-bold text-[#0F172A]">
                 {formatMoney(evaluation.totalAmount, invoice.currency)}
               </span>
               <span
@@ -226,22 +226,22 @@ const InvoiceWorkbench: React.FC<InvoiceWorkbenchProps> = ({
       <div className="bg-white border border-black/10 rounded-xl overflow-hidden">
         <div className="px-5 py-3.5 border-b border-black/10 flex items-center justify-between">
           <div>
-            <h2 className="font-display text-sm font-bold text-[#141311]">
+            <h2 className="font-display text-sm font-bold text-[#0F172A]">
               3-Way Match Matrix (Invoice vs PO vs GRN)
             </h2>
-            <p className="text-[11px] text-[#78716C]">
+            <p className="text-[11px] text-[#64748B]">
               Edit billed qty or unit price below to test live deterministic
               variance checks.
             </p>
           </div>
-          <span className="text-[10px] font-mono font-semibold px-2.5 py-1 rounded-full bg-[#F6F5F1] text-[#57534E]">
+          <span className="text-[10px] font-mono font-semibold px-2.5 py-1 rounded-full bg-[#F8FAFC] text-[#475569]">
             Max Price Drift: 2.0%
           </span>
         </div>
 
         <div className="overflow-x-auto">
           <table className="w-full text-xs">
-            <thead className="bg-[#F6F5F1]/80 text-[#57534E] text-[10px] uppercase tracking-wider">
+            <thead className="bg-[#F8FAFC]/80 text-[#475569] text-[10px] uppercase tracking-wider">
               <tr>
                 <th className="text-left px-4 py-2.5">SKU / Item</th>
                 <th className="text-right px-3 py-2.5">PO Qty</th>
@@ -265,17 +265,17 @@ const InvoiceWorkbench: React.FC<InvoiceWorkbenchProps> = ({
                 return (
                   <tr key={line.id}>
                     <td className="px-4 py-3">
-                      <div className="font-mono text-[11px] font-semibold text-[#141311]">
+                      <div className="font-mono text-[11px] font-semibold text-[#0F172A]">
                         {line.sku}
                       </div>
-                      <div className="text-[11px] text-[#57534E]">
+                      <div className="text-[11px] text-[#475569]">
                         {line.description}
                       </div>
                     </td>
-                    <td className="px-3 py-3 text-right font-mono text-[#57534E]">
+                    <td className="px-3 py-3 text-right font-mono text-[#475569]">
                       {line.poQty}
                     </td>
-                    <td className="px-3 py-3 text-right font-mono text-[#57534E]">
+                    <td className="px-3 py-3 text-right font-mono text-[#475569]">
                       {line.grnQty}
                     </td>
                     <td className="px-3 py-3 text-right">
@@ -298,7 +298,7 @@ const InvoiceWorkbench: React.FC<InvoiceWorkbenchProps> = ({
                         }`}
                       />
                     </td>
-                    <td className="px-3 py-3 text-right font-mono text-[#57534E]">
+                    <td className="px-3 py-3 text-right font-mono text-[#475569]">
                       {line.poUnitPrice.toFixed(2)}
                     </td>
                     <td className="px-3 py-3 text-right">
@@ -322,7 +322,7 @@ const InvoiceWorkbench: React.FC<InvoiceWorkbenchProps> = ({
                         }`}
                       />
                     </td>
-                    <td className="px-4 py-3 text-right font-mono font-semibold text-[#141311]">
+                    <td className="px-4 py-3 text-right font-mono font-semibold text-[#0F172A]">
                       {formatMoney(
                         line.invoiceQty * line.invoiceUnitPrice,
                         invoice.currency
@@ -340,8 +340,8 @@ const InvoiceWorkbench: React.FC<InvoiceWorkbenchProps> = ({
       <div className="bg-white border border-black/10 rounded-xl overflow-hidden">
         <div className="px-5 py-3.5 border-b border-black/10 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <FileCheck2 className="w-4 h-4 text-[#8A5A2B]" />
-            <h2 className="font-display text-sm font-bold text-[#141311]">
+            <FileCheck2 className="w-4 h-4 text-[#059669]" />
+            <h2 className="font-display text-sm font-bold text-[#0F172A]">
               Double-Entry GL Journal Preview
             </h2>
           </div>
@@ -358,7 +358,7 @@ const InvoiceWorkbench: React.FC<InvoiceWorkbenchProps> = ({
 
         <div className="overflow-x-auto">
           <table className="w-full text-xs">
-            <thead className="bg-[#F6F5F1]/80 text-[#57534E] text-[10px] uppercase tracking-wider">
+            <thead className="bg-[#F8FAFC]/80 text-[#475569] text-[10px] uppercase tracking-wider">
               <tr>
                 <th className="text-left px-4 py-2">GL Account</th>
                 <th className="text-left px-3 py-2">Account Name</th>
@@ -369,21 +369,21 @@ const InvoiceWorkbench: React.FC<InvoiceWorkbenchProps> = ({
             <tbody className="divide-y divide-black/[0.06]">
               {evaluation.journalLines.map((jl, idx) => (
                 <tr key={`${jl.glAccount}-${idx}`}>
-                  <td className="px-4 py-2.5 font-mono font-semibold text-[#141311]">
+                  <td className="px-4 py-2.5 font-mono font-semibold text-[#0F172A]">
                     {jl.glAccount}
                   </td>
-                  <td className="px-3 py-2.5 text-[#292524]">{jl.glName}</td>
-                  <td className="px-3 py-2.5 text-right font-mono text-[#141311]">
+                  <td className="px-3 py-2.5 text-[#1E293B]">{jl.glName}</td>
+                  <td className="px-3 py-2.5 text-right font-mono text-[#0F172A]">
                     {jl.debit > 0 ? formatMoney(jl.debit, invoice.currency) : "-"}
                   </td>
-                  <td className="px-4 py-2.5 text-right font-mono text-[#141311]">
+                  <td className="px-4 py-2.5 text-right font-mono text-[#0F172A]">
                     {jl.credit > 0
                       ? formatMoney(jl.credit, invoice.currency)
                       : "-"}
                   </td>
                 </tr>
               ))}
-              <tr className="bg-[#F6F5F1]/60 font-semibold">
+              <tr className="bg-[#F8FAFC]/60 font-semibold">
                 <td className="px-4 py-2.5" colSpan={2}>
                   Total Posting
                 </td>

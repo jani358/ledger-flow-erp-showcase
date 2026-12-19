@@ -41,19 +41,19 @@ const PipelineStrip: React.FC = () => {
             return (
               <div
                 key={stage.step}
-                className="flex items-start gap-3 p-3 rounded-lg bg-[#F6F5F1]/70 border border-black/[0.06]"
+                className="flex items-start gap-3 p-3 rounded-lg bg-[#F8FAFC]/70 border border-black/[0.06]"
               >
-                <div className="w-8 h-8 rounded-md bg-[#141311] text-[#F6F5F1] flex items-center justify-center shrink-0">
-                  <Icon className="w-4 h-4 text-[#D48C46]" />
+                <div className="w-8 h-8 rounded-md bg-[#0F172A] text-[#F8FAFC] flex items-center justify-center shrink-0">
+                  <Icon className="w-4 h-4 text-[#10B981]" />
                 </div>
                 <div className="min-w-0">
-                  <div className="text-[10px] font-bold tracking-[0.16em] uppercase text-[#8A5A2B]">
+                  <div className="text-[10px] font-bold tracking-[0.16em] uppercase text-[#059669]">
                     Stage {stage.step}
                   </div>
-                  <div className="font-display text-xs font-bold text-[#141311]">
+                  <div className="font-display text-xs font-bold text-[#0F172A]">
                     {stage.title}
                   </div>
-                  <p className="text-[11px] text-[#57534E] leading-snug mt-0.5">
+                  <p className="text-[11px] text-[#475569] leading-snug mt-0.5">
                     {stage.desc}
                   </p>
                 </div>

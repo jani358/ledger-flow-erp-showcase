@@ -129,7 +129,7 @@ const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F6F5F1] text-[#141311]">
+    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0F172A]">
       <TopBar
         totalInvoices={invoices.length}
         exceptionCount={counts.exception}
@@ -168,7 +168,7 @@ const App: React.FC = () => {
         </div>
       </main>
 
-      <footer className="border-t border-black/10 bg-white py-3.5 px-4 sm:px-6 lg:px-8 text-[11px] text-[#78716C]">
+      <footer className="border-t border-black/10 bg-white py-3.5 px-4 sm:px-6 lg:px-8 text-[11px] text-[#64748B]">
         <div className="max-w-[1440px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
           <span>
             LedgerFlow - AI Invoice OCR-to-ERP &amp; 3-Way Match Agent
